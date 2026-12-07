@@ -3,392 +3,534 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Unburden is developing faster microbiology for food production." />
-  <title>Unburden — Faster microbiology for food production</title>
+  <title>Unburden Labs — Same-shift microbiology for food production</title>
+  <meta name="description" content="Unburden runs lab-grade pathogen tests on a cartridge, on your production line, within the shift — so microbiology results arrive while the batch is still on site." />
+  <meta name="theme-color" content="#F9F9F6" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.unburden.bio/" />
+  <meta property="og:title" content="Unburden Labs — Same-shift microbiology" />
+  <meta property="og:description" content="Lab-grade pathogen testing on a cartridge, on the production line, within the shift." />
+  <meta property="og:image" content="https://www.unburden.bio/assets/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Ubuntu:wght@400&display=swap" rel="stylesheet" />
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap');
+    /* Brand tokens, sampled from the Unburden decks */
     :root {
-      --paper: #f3f8f8;
-      --ink: #143f4c;
-      --muted: #55747c;
-      --line: rgba(20, 63, 76, .17);
-      --teal: #36b3ad;
-      --teal-dark: #087b83;
-      --blue: #195d76;
-      --sans: "Montserrat", "Avenir Next", "Century Gothic", ui-sans-serif, system-ui, sans-serif;
+      --paper: #F9F9F6;
+      --paper-2: #F1F3EF;
+      --ink: #10213A;          /* headline navy */
+      --graphite: #3A3F47;     /* logo grey */
+      --body: #475263;
+      --muted: #6B7582;
+      --line: rgba(16, 33, 58, .12);
+      --teal: #36B3A9;         /* brand teal */
+      --teal-ink: #167A73;     /* teal for small text on paper */
+      --deep: #0B4F47;         /* deep green emphasis */
+      --tint: #E3F3F0;
+      --mint: #A7CFCA;
+      --alert: #C9483F;
+      --display: "Montserrat", "Avenir Next", ui-sans-serif, system-ui, sans-serif;
+      --text: "Helvetica Neue", Helvetica, Arial, ui-sans-serif, system-ui, sans-serif;
+      --wordmark: "Ubuntu", "Montserrat", ui-sans-serif, sans-serif;
+      --radius: 22px;
     }
 
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
     body {
       margin: 0;
       background: var(--paper);
-      color: var(--ink);
-      font-family: var(--sans);
+      color: var(--body);
+      font-family: var(--text);
+      font-size: 17px;
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
+    /* Teal edge rule, as on the deck slides */
+    body::before { content: ""; position: fixed; inset: 0 auto 0 0; width: 6px; background: var(--teal); z-index: 50; }
+    img { display: block; max-width: 100%; height: auto; }
     a { color: inherit; }
-    .shell { width: min(1180px, calc(100% - 48px)); margin: 0 auto; }
+    .shell { width: min(1180px, calc(100% - 64px)); margin: 0 auto; }
 
-    header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 90px;
-      border-bottom: 1px solid var(--line);
+    /* ---------- Header ---------- */
+    .site-header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(249, 249, 246, .88);
+      backdrop-filter: saturate(1.4) blur(10px);
+      -webkit-backdrop-filter: saturate(1.4) blur(10px);
+      border-bottom: 1px solid transparent;
+      transition: border-color .2s ease;
     }
-    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; }
-    .brand img { display: block; width: 38px; height: 38px; object-fit: contain; }
-    .brand-name { color: var(--ink); font-size: 20px; font-weight: 600; letter-spacing: -.035em; }
-    nav { display: flex; align-items: center; gap: 32px; font-size: 13px; }
-    nav a { text-decoration: none; }
-    nav a:not(.nav-cta) { color: var(--muted); }
-    .nav-cta { border-bottom: 1px solid currentColor; padding-bottom: 4px; }
+    .site-header.is-scrolled { border-bottom-color: var(--line); }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; height: 76px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--graphite); }
+    .brand img { width: 40px; height: 35px; object-fit: contain; }
+    .brand-name { font-family: var(--wordmark); font-size: 23px; letter-spacing: -.01em; }
+    nav { display: flex; align-items: center; gap: 30px; font-family: var(--display); font-size: 13px; font-weight: 600; }
+    nav a { text-decoration: none; color: var(--muted); transition: color .15s; }
+    nav a:hover { color: var(--ink); }
 
-    .hero {
-      min-height: calc(100vh - 90px);
-      padding: 10vh 0 8vh;
-      display: grid;
-      grid-template-columns: minmax(0, 1.45fr) minmax(260px, .55fr);
-      gap: 7vw;
-      align-items: end;
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 13px 20px; border-radius: 999px;
+      font-family: var(--display); font-size: 14px; font-weight: 700; text-decoration: none;
+      background: var(--ink); color: #fff; border: 1px solid var(--ink);
+      transition: background .2s, transform .2s;
     }
-    .eyebrow {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin: 0 0 32px;
-      color: var(--teal-dark);
-      font-size: 12px;
-      font-weight: 650;
-      letter-spacing: .12em;
-      text-transform: uppercase;
+    .btn:hover { background: var(--deep); border-color: var(--deep); }
+    .btn span { transition: transform .2s; }
+    .btn:hover span { transform: translateX(3px); }
+    nav .btn { padding: 10px 16px; font-size: 13px; color: #fff; }
+    nav .btn:hover { color: #fff; }
+    .link-quiet { font-family: var(--display); font-size: 14px; font-weight: 700; color: var(--ink); text-decoration: none; border-bottom: 2px solid var(--mint); padding-bottom: 3px; }
+    .link-quiet:hover { border-color: var(--teal); }
+
+    /* ---------- Type ---------- */
+    .kicker {
+      display: inline-block; margin: 0 0 22px; padding-top: 14px;
+      border-top: 4px solid var(--teal);
+      color: var(--teal-ink); font-family: var(--display);
+      font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
     }
-    .eyebrow::before { content: ""; width: 30px; height: 4px; background: var(--teal); border-radius: 10px; }
-    h1 {
-      margin: 0;
-      max-width: 870px;
-      font-family: var(--sans);
-      font-size: clamp(54px, 7.4vw, 112px);
-      font-weight: 600;
-      line-height: 1.01;
-      letter-spacing: -.065em;
-    }
-    h1 em { color: var(--teal-dark); font-style: normal; font-weight: 500; }
-    .hero-aside { padding-bottom: 8px; }
-    .hero-aside p { margin: 0 0 34px; color: var(--muted); font-size: clamp(17px, 1.45vw, 21px); line-height: 1.55; }
-    .hero-aside strong { display: block; margin-bottom: 12px; color: var(--ink); font-size: clamp(19px, 1.8vw, 25px); line-height: 1.35; }
-    .text-link { display: inline-flex; gap: 18px; text-decoration: none; font-size: 14px; border-bottom: 1px solid; padding-bottom: 7px; }
-    .text-link span { transition: transform .2s ease; }
-    .text-link:hover span { transform: translateX(4px); }
+    h1, h2, h3 { color: var(--ink); font-family: var(--display); }
+    h1 { margin: 0; font-size: clamp(42px, 5.6vw, 80px); font-weight: 800; line-height: 1.04; letter-spacing: -.035em; }
+    h2 { margin: 0; max-width: 880px; font-size: clamp(32px, 3.8vw, 54px); font-weight: 800; line-height: 1.1; letter-spacing: -.03em; }
+    h1 em, h2 em { display: block; color: var(--teal); font-style: normal; }
+    h3 { margin: 0 0 8px; font-size: 18px; font-weight: 700; line-height: 1.3; letter-spacing: -.01em; }
+    .lead { max-width: 720px; margin: 26px 0 0; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.6; color: var(--body); }
+    .lead strong { color: var(--ink); }
 
-    section { border-top: 1px solid var(--line); }
-    .section-grid { display: grid; grid-template-columns: .48fr 1.52fr; gap: 8vw; padding: 120px 0; }
-    .section-label { margin: 7px 0 0; color: var(--muted); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; }
-    h2 { margin: 0; max-width: 850px; font-family: var(--sans); font-size: clamp(36px, 4.6vw, 66px); font-weight: 600; line-height: 1.05; letter-spacing: -.05em; }
-    .lead { max-width: 760px; margin: 36px 0 0; color: var(--muted); font-size: clamp(18px, 1.8vw, 24px); line-height: 1.55; }
+    section { padding: 128px 0; }
+    section + section { border-top: 1px solid var(--line); }
 
-    .principles { margin-top: 78px; border-top: 1px solid var(--line); }
-    .principle { display: grid; grid-template-columns: 54px .8fr 1.2fr; gap: 30px; padding: 28px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
-    .number { color: var(--teal-dark); font-family: var(--sans); font-size: 12px; font-weight: 600; letter-spacing: .08em; }
-    .principle h3 { margin: 0; font-size: 17px; font-weight: 560; }
-    .principle p { margin: 0; color: var(--muted); line-height: 1.6; }
+    /* ---------- Hero ---------- */
+    .hero { padding: 96px 0 0; border: 0; overflow: hidden; }
+    .hero-copy { max-width: 900px; }
+    .hero .lead { max-width: 640px; }
+    .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 26px; margin-top: 38px; }
+    .hero-art { position: relative; margin-top: 40px; }
+    .hero-art img { width: 100%; max-width: 1500px; margin: 0 auto; }
+    .hero-art::after { content: ""; position: absolute; inset: auto 0 0 0; height: 30%; background: linear-gradient(to bottom, rgba(249,249,246,0), var(--paper)); pointer-events: none; }
 
-    .contrast { background: var(--ink); color: #f2fbfb; }
-    .contrast .section-label, .contrast .lead { color: rgba(242,251,251,.68); }
-    .contrast .principle { border-color: rgba(255,255,255,.15); }
-    .contrast .principles { border-color: rgba(255,255,255,.15); }
-    .contrast .principle p { color: rgba(242,251,251,.68); }
-    .contrast .number { color: var(--teal); }
-    .time-compare { display: grid; grid-template-columns: 1fr auto 1fr; gap: 30px; align-items: center; margin-top: 70px; }
-    .time-block { padding: 34px; border: 1px solid rgba(255,255,255,.16); }
-    .time-block.accent { background: var(--teal); border-color: var(--teal); color: var(--ink); }
-    .time-value { display: block; font-size: clamp(45px, 6vw, 76px); font-weight: 600; letter-spacing: -.06em; }
-    .time-label { display: block; margin-top: 10px; font-size: 13px; line-height: 1.5; opacity: .72; }
-    .arrow { color: var(--teal); font-size: 30px; }
+    /* ---------- Figures ---------- */
+    .figure { margin: 64px 0 0; }
+    .figure img { width: 100%; }
+    .figure-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .figure-scroll img { min-width: 760px; }
+    figcaption { margin-top: 18px; color: var(--muted); font-size: 14px; }
 
-    .steps { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 70px; border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
-    .step { min-height: 330px; padding: 20px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-    .step-image { height: 126px; margin-bottom: 24px; overflow: hidden; border-radius: 14px; background: #dceaea; }
-    .step-image img { display: block; width: 100%; height: 100%; object-fit: cover; opacity: .9; transition: transform .35s ease; }
-    .step:hover .step-image img { transform: scale(1.025); }
-    .step h3 { margin: 16px 0 12px; font-size: 21px; letter-spacing: -.03em; }
-    .step p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.65; }
+    /* ---------- Problem ---------- */
+    .dilemma { display: grid; grid-template-columns: 1fr 1fr; margin-top: 72px; border-top: 1px solid var(--line); }
+    .dilemma > div { padding: 36px 40px 0 0; }
+    .dilemma > div + div { padding-left: 40px; border-left: 1px solid var(--line); }
+    .dilemma-label { margin: 0 0 10px; color: var(--muted); font-family: var(--display); font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .dilemma-value { display: block; margin-bottom: 14px; color: var(--alert); font-family: var(--display); font-size: clamp(34px, 3.6vw, 50px); font-weight: 800; letter-spacing: -.03em; line-height: 1.05; }
+    .dilemma p { margin: 0; max-width: 420px; }
+    .dilemma-foot { margin-top: 40px; padding: 22px 26px; border-radius: 16px; background: #fff; border: 1px solid var(--line); }
+    .dilemma-foot strong { color: var(--ink); font-family: var(--display); }
+    .dilemma-foot b { color: var(--alert); font-family: var(--display); }
 
-    .platform-line { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 65px; }
-    .platform-item { position: relative; padding: 26px 22px 0 0; border-top: 2px solid var(--teal); }
-    .platform-item::before { content: ""; position: absolute; top: -6px; left: 0; width: 10px; height: 10px; background: var(--teal); border-radius: 50%; }
-    .platform-item h3 { margin: 0 0 10px; font-size: 16px; }
-    .platform-item p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.55; }
-    .audience { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 48px; }
-    .audience span { padding: 11px 16px; border: 1px solid var(--line); border-radius: 30px; color: var(--blue); font-size: 13px; font-weight: 500; }
+    /* ---------- Technology ---------- */
+    .tech-intro { display: grid; grid-template-columns: 1.4fr .6fr; gap: 64px; align-items: end; }
+    .tech-intro img { max-width: 260px; justify-self: end; }
+    .ops { margin-top: 96px; padding: 48px; border-radius: var(--radius); background: #fff; border: 1px solid var(--line); }
+    .ops-head { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; flex-wrap: wrap; }
+    .ops-head p { margin: 0; color: var(--muted); }
+    .ops .figure { margin-top: 40px; }
+    .ops-steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin: 22px 0 0; padding: 0; list-style: none; counter-reset: step; }
+    .ops-steps li { counter-increment: step; display: flex; gap: 10px; align-items: baseline; color: var(--ink); font-family: var(--display); font-size: 14px; font-weight: 600; }
+    .ops-steps li::before { content: counter(step); flex: none; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--teal); color: #fff; font-size: 11px; font-weight: 700; transform: translateY(-1px); }
 
-    .identity-panel { margin-top: 62px; padding: 34px; border-radius: 22px; background: #e4efef; }
-    .team { display: grid; grid-template-columns: minmax(0, 540px); gap: 18px; margin: 0; }
-    .person { display: grid; grid-template-columns: 112px 1fr; gap: 20px; align-items: center; margin: 0; padding: 16px; border-radius: 16px; background: rgba(255,255,255,.5); }
-    .person-image { overflow: hidden; width: 112px; height: 112px; border-radius: 14px; background: #d9e8e8; }
-    .person img { display: block; width: 100%; height: 100%; object-fit: cover; filter: saturate(.82); }
-    .person:first-child img { object-position: center 34%; }
-    .person:last-child img { object-position: center 39%; }
-    .person figcaption { display: flex; flex-direction: column; gap: 7px; padding: 0; }
-    .person-name { font-size: 17px; font-weight: 600; }
-    .person-role { color: var(--teal-dark); font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+    /* ---------- Value ---------- */
+    .value-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; margin-top: 64px; }
+    .value-list { margin: 0; padding: 0; list-style: none; }
+    .value-list li { padding: 22px 0; border-bottom: 1px solid var(--line); }
+    .value-list li:first-child { border-top: 1px solid var(--line); }
+    .value-list .eyebrow { display: block; margin-bottom: 4px; color: var(--teal-ink); font-family: var(--display); font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .value-list p { margin: 0; }
+    .protect { display: grid; grid-template-columns: .9fr 1fr 1fr; gap: 40px; margin-top: 72px; padding: 44px; border-radius: var(--radius); background: var(--tint); }
+    .protect h3 { font-size: 22px; }
+    .protect p { margin: 0; }
+    .protect .kicker { margin-bottom: 12px; }
 
-    .affiliations { margin-top: 34px; padding-top: 0; }
-    .affiliations-title { margin: 0 0 28px; color: var(--muted); font-size: 12px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; }
-    .logo-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-    .logo-cell { display: grid; place-items: center; min-height: 112px; padding: 22px; border-radius: 12px; background: rgba(255,255,255,.5); }
-    .logo-cell img { display: block; max-width: 100%; max-height: 58px; width: auto; height: auto; object-fit: contain; filter: saturate(.15); mix-blend-mode: multiply; }
-    .logo-cell.ef img { max-height: 86px; }
-    .logo-cell.elab img { max-height: 72px; }
-    .work-note { display: grid; grid-template-columns: .65fr 1.35fr; gap: 40px; margin-top: 26px; padding: 28px 2px 2px; border-top: 1px solid rgba(20,63,76,.12); }
-    .work-note h3 { margin: 0; font-size: 16px; }
-    .work-note p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.65; }
-    .work-note a { text-underline-offset: 4px; }
+    /* ---------- Roadmap (deep band) ---------- */
+    .band { background: var(--deep); color: rgba(255,255,255,.78); }
+    .band + section { border-top: 0; }
+    .band h2, .band h3 { color: #fff; }
+    .band h2 em { color: var(--mint); }
+    .band .kicker { color: var(--mint); border-color: var(--teal); }
+    .band .lead { color: rgba(255,255,255,.78); }
+    .roadmap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 64px; }
+    .stage { position: relative; padding: 30px; border-radius: 18px; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.04); }
+    .stage.is-first { background: var(--teal); border-color: var(--teal); color: var(--ink); }
+    .stage.is-first h3 { color: var(--ink); }
+    .stage-tag { display: inline-block; margin-bottom: 26px; padding: 5px 11px; border-radius: 999px; border: 1px solid currentColor; font-family: var(--display); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: .9; }
+    .stage h3 { font-size: 24px; font-style: italic; letter-spacing: -.02em; }
+    .stage p { margin: 0; font-size: 15px; }
+    .verticals { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 40px; font-size: 14px; }
+    .verticals .label { margin-right: 8px; font-family: var(--display); font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--mint); }
+    .chip { padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.2); color: #fff; }
+    .chip.is-on { background: #fff; color: var(--deep); border-color: #fff; font-weight: 700; }
 
-    .benefit-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 68px; }
-    .benefit { min-height: 290px; padding: 30px; border-radius: 18px; background: #e4efef; display: flex; flex-direction: column; justify-content: space-between; }
-    .benefit .number { align-self: flex-start; }
-    .benefit h3 { margin: 0 0 14px; font-size: 23px; line-height: 1.2; letter-spacing: -.035em; }
-    .benefit p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.65; }
-    .for-use { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 46px; }
-    .for-use-label { margin-right: 6px; color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
-    .for-use .audience { margin-top: 0; }
+    /* ---------- About ---------- */
+    .about-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 48px; margin-top: 64px; align-items: start; }
+    .founder { display: grid; grid-template-columns: 132px 1fr; gap: 24px; align-items: center; padding: 22px; border-radius: var(--radius); background: #fff; border: 1px solid var(--line); }
+    .founder-photo { width: 132px; height: 132px; overflow: hidden; border-radius: 16px; background: var(--tint); }
+    .founder-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 34%; }
+    .founder h3 { margin: 0; font-size: 20px; }
+    .role { display: block; margin: 4px 0 10px; color: var(--teal-ink); font-family: var(--display); font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .founder p { margin: 0; font-size: 14px; line-height: 1.55; }
+    .backers-title { margin: 0 0 16px; color: var(--muted); font-family: var(--display); font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .logo-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .logo-cell { display: grid; place-items: center; min-height: 104px; padding: 20px 26px; border-radius: 16px; background: #fff; border: 1px solid var(--line); }
+    .logo-cell img { max-height: 52px; width: auto; object-fit: contain; }
+    .logo-cell.ef img { max-height: 70px; }
+    .logo-cell.elab img { max-height: 60px; }
+    .logo-cell.cam img { max-height: 64px; }
+    .work-note { grid-column: 1 / -1; display: grid; grid-template-columns: .9fr 1.1fr; gap: 48px; padding-top: 32px; border-top: 1px solid var(--line); }
+    .work-note p { margin: 0; }
+    .work-note a { color: var(--teal-ink); text-underline-offset: 3px; }
 
-    .faq-list { margin-top: 60px; border-top: 1px solid var(--line); }
+    /* ---------- FAQ ---------- */
+    .faq-wrap { display: grid; grid-template-columns: .8fr 1.2fr; gap: 64px; }
+    .faq-list { border-top: 1px solid var(--line); }
     details { border-bottom: 1px solid var(--line); }
-    summary { display: flex; justify-content: space-between; gap: 30px; padding: 26px 0; cursor: pointer; font-size: 17px; font-weight: 500; list-style: none; }
+    summary { display: flex; justify-content: space-between; gap: 30px; padding: 24px 0; cursor: pointer; color: var(--ink); font-family: var(--display); font-size: 17px; font-weight: 700; list-style: none; }
     summary::-webkit-details-marker { display: none; }
-    summary::after { content: "+"; color: var(--teal-dark); font-size: 22px; font-weight: 400; }
+    summary::after { content: "+"; flex: none; color: var(--teal); font-size: 24px; font-weight: 500; line-height: 1; }
     details[open] summary::after { content: "−"; }
-    details p { max-width: 740px; margin: -3px 0 27px; color: var(--muted); line-height: 1.7; }
+    details p { max-width: 680px; margin: -4px 0 26px; }
 
-    .place { background: var(--ink); color: #f2fbfb; }
-    .place .section-grid { padding-top: 110px; padding-bottom: 110px; }
-    .place .section-label, .place .lead { color: rgba(245, 243, 237, .68); }
-    .place h2 { max-width: 920px; }
-    .place-card { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; margin-top: 68px; padding-top: 32px; border-top: 1px solid rgba(255,255,255,.2); }
-    .place-card p { margin: 0; color: rgba(245,243,237,.72); line-height: 1.65; }
-    .place .text-link { margin-top: 30px; color: #fff; }
-    .address { color: #fff; font-family: var(--sans); font-size: 24px; font-weight: 500; line-height: 1.45; letter-spacing: -.025em; }
-
-    .contact { padding: 130px 0 56px; }
-    .contact-top { display: grid; grid-template-columns: .8fr 1.2fr; gap: 8vw; align-items: start; }
-    .contact h2 { font-size: clamp(50px, 7vw, 98px); }
-    .contact-copy p { color: var(--muted); font-size: 18px; line-height: 1.6; }
-    .email { display: inline-block; margin-top: 18px; font-size: clamp(19px, 2vw, 27px); text-underline-offset: 7px; }
-    .discovery-form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 28px; border-radius: 20px; background: var(--ink); color: #f2fbfb; }
+    /* ---------- Contact ---------- */
+    .contact { padding-bottom: 56px; }
+    .contact-top { display: grid; grid-template-columns: .85fr 1.15fr; gap: 72px; align-items: start; }
+    .contact-copy .lead { font-size: 19px; }
+    .contact-meta { margin-top: 34px; font-size: 15px; }
+    .contact-meta a { color: var(--ink); font-weight: 700; text-underline-offset: 4px; }
+    .discovery-form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 30px; border-radius: var(--radius); background: var(--ink); color: #fff; }
     .field { display: flex; flex-direction: column; gap: 8px; }
     .field-wide { grid-column: 1 / -1; }
-    .field label { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: rgba(242,251,251,.65); }
-    .field input, .field select, .field textarea { width: 100%; border: 1px solid rgba(255,255,255,.15); border-radius: 11px; outline: none; background: rgba(255,255,255,.08); color: #fff; font: inherit; font-size: 15px; padding: 15px 16px; transition: border-color .2s, background .2s; }
-    .field textarea { min-height: 105px; resize: vertical; }
-    .field input::placeholder, .field textarea::placeholder { color: rgba(242,251,251,.4); }
-    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--teal); background: rgba(255,255,255,.11); }
-    .consent { grid-column: 1 / -1; display: flex; align-items: flex-start; gap: 10px; margin-top: 4px; color: rgba(242,251,251,.67); font-size: 12px; line-height: 1.5; }
-    .consent input { margin: 2px 0 0; accent-color: var(--teal); }
-    .form-submit { grid-column: 1 / -1; justify-self: end; margin-top: 6px; padding: 14px 20px; border: 1px solid var(--teal); border-radius: 30px; background: var(--teal); color: var(--ink); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
-    .form-submit:hover { background: #6bc9c4; }
-    .form-success { display: none; grid-column: 1 / -1; padding: 16px; border-radius: 11px; background: rgba(54,179,173,.16); color: #b8efec; font-size: 14px; line-height: 1.5; }
+    .field label { font-family: var(--display); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.66); }
+    .field input, .field textarea { width: 100%; border: 1px solid rgba(255,255,255,.16); border-radius: 12px; outline: none; background: rgba(255,255,255,.07); color: #fff; font: inherit; font-size: 15px; padding: 14px 16px; transition: border-color .2s, background .2s; }
+    .field textarea { min-height: 110px; resize: vertical; }
+    .field input::placeholder, .field textarea::placeholder { color: rgba(255,255,255,.4); }
+    .field input:focus, .field textarea:focus { border-color: var(--teal); background: rgba(255,255,255,.1); }
+    .consent { grid-column: 1 / -1; display: flex; align-items: flex-start; gap: 10px; margin-top: 4px; color: rgba(255,255,255,.68); font-size: 13px; line-height: 1.5; }
+    .consent input { margin: 3px 0 0; accent-color: var(--teal); }
+    .form-submit { grid-column: 1 / -1; justify-self: end; margin-top: 6px; padding: 14px 22px; border: 0; border-radius: 999px; background: var(--teal); color: var(--ink); font-family: var(--display); font-size: 14px; font-weight: 700; cursor: pointer; transition: background .2s; }
+    .form-submit:hover { background: #5cc6bd; }
+    .form-success { display: none; grid-column: 1 / -1; padding: 16px; border-radius: 12px; background: rgba(54,179,169,.18); color: #c4f0ea; font-size: 14px; }
     .form-success.is-visible { display: block; }
-    footer { display: flex; justify-content: space-between; gap: 24px; margin-top: 120px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
 
-    @media (max-width: 760px) {
-      .shell { width: min(100% - 30px, 1180px); }
-      header { height: 76px; }
-      .brand img { width: 34px; height: 34px; }
-      .brand-name { font-size: 18px; }
-      nav a:not(.nav-cta) { display: none; }
-      .hero { min-height: auto; grid-template-columns: 1fr; gap: 54px; padding: 100px 0 80px; }
-      h1 { font-size: clamp(55px, 19vw, 82px); }
-      .section-grid, .contact-top { grid-template-columns: 1fr; }
-      .section-grid { gap: 42px; padding: 80px 0; }
-      .principles { margin-top: 56px; }
-      .principle { grid-template-columns: 36px 1fr; gap: 14px; }
-      .principle p { grid-column: 2; }
-      .place-card { grid-template-columns: 1fr; }
-      .time-compare { grid-template-columns: 1fr; }
-      .arrow { transform: rotate(90deg); justify-self: center; }
-      .steps, .team, .work-note, .benefit-grid { grid-template-columns: 1fr; }
-      .identity-panel { padding: 18px; }
-      .platform-line { grid-template-columns: 1fr 1fr; row-gap: 35px; }
-      .logo-grid { grid-template-columns: 1fr 1fr; }
-      .contact { padding-top: 90px; }
-      .discovery-form { grid-template-columns: 1fr; padding: 20px; }
+    footer { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-top: 110px; padding-top: 26px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+    footer .brand img { width: 28px; height: 25px; }
+    footer .brand-name { font-size: 17px; }
+
+    /* ---------- Reveal ---------- */
+    .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+    .js .reveal.is-in { opacity: 1; transform: none; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 980px) {
+      nav a:not(.btn) { display: none; }
+      .tech-intro, .value-grid, .about-grid, .faq-wrap, .contact-top, .work-note { grid-template-columns: 1fr; }
+      .tech-intro img { justify-self: start; max-width: 200px; }
+      .protect { grid-template-columns: 1fr; gap: 24px; }
+      .roadmap { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 680px) {
+      body { font-size: 16px; }
+      body::before { width: 4px; }
+      .shell { width: calc(100% - 36px); }
+      .header-inner { height: 66px; }
+      .brand-name { font-size: 20px; }
+      nav .btn { padding: 9px 13px; font-size: 12px; }
+      section { padding: 84px 0; }
+      .hero { padding-top: 56px; }
+      .hero-art img { width: 170%; max-width: none; margin-left: -10%; }
+      .dilemma { grid-template-columns: 1fr; }
+      .dilemma > div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); margin-top: 32px; }
+      .ops, .protect { padding: 24px; }
+      .ops-steps { grid-template-columns: 1fr; gap: 10px; }
+      .founder { grid-template-columns: 96px 1fr; gap: 16px; padding: 16px; }
+      .founder-photo { width: 96px; height: 96px; }
+      .discovery-form { grid-template-columns: 1fr; padding: 22px; }
       .field-wide, .consent, .form-submit { grid-column: 1; }
       .form-submit { justify-self: stretch; }
-      footer { margin-top: 80px; flex-direction: column; }
+      footer { flex-direction: column; align-items: flex-start; margin-top: 72px; }
     }
-
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .js .reveal { opacity: 1; transform: none; transition: none; }
+    }
   </style>
 </head>
 <body>
-  <div class="shell">
-    <header>
-      <a class="brand" href="#top" aria-label="Unburden home"><img src="logo-mark.png" alt="" /><span class="brand-name">Unburden</span></a>
+  <header class="site-header" id="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#top" aria-label="Unburden Labs home"><img src="logo-mark.png" alt="" /><span class="brand-name">Unburden Labs</span></a>
       <nav aria-label="Primary navigation">
-        <a href="#problem">Why it matters</a>
-        <a href="#system">How it works</a>
-        <a href="#benefits">Benefits</a>
-        <a href="#team">Who we are</a>
+        <a href="#problem">Problem</a>
+        <a href="#technology">Technology</a>
+        <a href="#value">Value</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="#about">About</a>
         <a href="#faq">FAQ</a>
-        <a class="nav-cta" href="#contact">Request a discovery call</a>
+        <a class="btn" href="#contact">Discovery call</a>
       </nav>
-    </header>
-
-    <main id="top">
-      <div class="hero">
-        <div>
-          <p class="eyebrow">Industrial microbiology</p>
-          <h1>Microbiology QC in <em>real time.</em></h1>
-        </div>
-        <div class="hero-aside">
-          <strong>Species-specific CFU equivalent counts in under 2 hours.</strong>
-          <p>For easy use by QC line operators.</p>
-          <a class="text-link" href="#contact">Request a discovery call <span aria-hidden="true">→</span></a>
-        </div>
-      </div>
-    </main>
-  </div>
-
-  <section class="contrast" id="problem">
-    <div class="shell section-grid">
-      <p class="section-label">Why it matters</p>
-      <div>
-        <h2>Microbiology results take several days. By then, inventory has moved.</h2>
-        <p class="lead">Product may already be packaged or shipped. A late result can mean destroyed inventory, recalls, or production stopped for cleaning and investigation.</p>
-        <div class="time-compare" aria-label="Comparison of current microbiology testing and Unburden">
-          <div class="time-block">
-            <span class="time-value">Several days</span>
-            <span class="time-label">Culture testing means retrospective quality control</span>
-          </div>
-          <span class="arrow" aria-hidden="true">→</span>
-          <div class="time-block accent">
-            <span class="time-value">&lt;2 hours</span>
-            <span class="time-label">With Unburden, results enable same-shift process control</span>
-          </div>
-        </div>
-      </div>
     </div>
-  </section>
+  </header>
 
-  <section id="system">
-    <div class="shell section-grid">
-      <p class="section-label">The system</p>
-      <div>
-        <h2>Rapid molecular methods. Automated for the factory.</h2>
-        <p class="lead">Unburden combines molecular microbiology with lab automation to generate CFU-equivalent results at the point of testing.</p>
-        <div class="steps">
-          <article class="step"><div class="step-image"><img src="assets/load.webp" alt="A QC operator preparing a production sample" /></div><span class="number">01</span><h3>Load</h3><p>Add the prepared sample. The workflow is designed to remove the need for specialist microbiology skills.</p></article>
-          <article class="step"><div class="step-image"><img src="assets/run.webp" alt="A cartridge being loaded into an automated testing system" /></div><span class="number">02</span><h3>Run</h3><p>The system automates the testing workflow, turning a prepared sample into an actionable result.</p></article>
-          <article class="step"><div class="step-image"><img src="assets/act.webp" alt="Production inventory being directed based on microbiology results" /></div><span class="number">03</span><h3>Act</h3><p>Receive a species-specific CFU-equivalent count while production decisions can still be made.</p></article>
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="shell hero-copy">
+        <p class="kicker">Same-shift microbiology</p>
+        <h1>Microbiology results <em>while the batch is still on site.</em></h1>
+        <p class="lead">Pathogen results arrive days after food leaves the factory. Unburden runs lab-grade tests <strong>on a cartridge, on your production line, within the shift</strong>.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#contact">Request a discovery call <span aria-hidden="true">→</span></a>
+          <a class="link-quiet" href="#technology">How it works</a>
         </div>
       </div>
-    </div>
-  </section>
+      <div class="hero-art" aria-hidden="true">
+        <img src="assets/illustrations/production-line.webp" width="2048" height="784" alt="" fetchpriority="high" />
+      </div>
+    </section>
 
-  <section id="benefits">
-    <div class="shell section-grid">
-      <p class="section-label">Core benefits</p>
-      <div>
-        <h2>Take control of your decision making.</h2>
-        <div class="benefit-grid">
-          <article class="benefit"><span class="number">01</span><div><h3>Increase productivity</h3><p>Actively monitor microbiological conditions so cleaning cycles and production downtime can be safely minimised.</p></div></article>
-          <article class="benefit"><span class="number">02</span><div><h3>Make smarter inventory decisions</h3><p>Direct inventory to the optimal value stream based on its microbiological condition—before it moves downstream.</p></div></article>
-          <article class="benefit"><span class="number">03</span><div><h3>Increase food safety</h3><p>Reduce exposure to contamination and recall risk through real-time visibility of microbiological conditions.</p></div></article>
+    <!-- PROBLEM -->
+    <section id="problem">
+      <div class="shell">
+        <div class="reveal">
+          <p class="kicker">The problem</p>
+          <h2>Micro results arrive as a record, <em>not a signal.</em></h2>
+          <p class="lead">Samples are couriered to an external lab and grown on culture plates. By the time the result comes back, often five days or more, the batch has been shipped, sold and eaten. The data can only be filed.</p>
         </div>
-        <div class="for-use"><span class="for-use-label">For use by</span><div class="audience" aria-label="Who we serve"><span>Producers</span><span>Processors</span><span>Retailers</span><span>Microbiology laboratories</span></div></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="contrast">
-    <div class="shell section-grid">
-      <p class="section-label">Scientific basis</p>
-      <div>
-        <h2>Established methods, made operational.</h2>
-        <p class="lead">The underlying molecular methods have been demonstrated in academic literature and validated studies. Unburden packages them into a load-and-run industrial workflow, validated alongside each customer’s existing method before deployment.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="team">
-    <div class="shell section-grid">
-      <p class="section-label">Who we are</p>
-      <div>
-        <h2>Scientists and builders bringing microbiology onto the production line.</h2>
-        <div class="identity-panel">
-          <div class="team">
-            <figure class="person"><div class="person-image"><img src="assets/amedeo.webp" alt="Amedeo Leproni" /></div><figcaption><span class="person-name">Amedeo Leproni</span><span class="person-role">CEO</span></figcaption></figure>
+        <figure class="figure figure-scroll reveal">
+          <img src="assets/illustrations/record-not-signal.webp" width="1800" height="532" loading="lazy" alt="Product leaves the line and moves through distributor, warehouse, retail and consumer over four days, while the sample travels to an external lab and the result arrives on day five or later." />
+        </figure>
+        <div class="dilemma reveal">
+          <div>
+            <p class="dilemma-label">Ship before the result</p>
+            <span class="dilemma-value">Recall risk</span>
+            <p>Contamination can reach customers before the result arrives, leading to withdrawals, recalls and brand damage.</p>
           </div>
-          <div class="affiliations">
-          <p class="affiliations-title">Experience and entrepreneurial foundations</p>
-          <div class="logo-grid">
-            <div class="logo-cell"><img src="assets/cambridge.webp" alt="University of Cambridge" /></div>
-            <div class="logo-cell"><img src="assets/imperial-small.png" alt="Imperial College London" /></div>
-            <div class="logo-cell elab"><img src="assets/elab.png" alt="Cambridge Entrepreneurship Lab" /></div>
-            <div class="logo-cell ef"><img src="assets/ef.png" alt="Entrepreneur First" /></div>
+          <div>
+            <p class="dilemma-label">Hold until the result</p>
+            <span class="dilemma-value">Cash locked</span>
+            <p>Stock waits in the warehouse for days, tying up working capital, adding storage cost and losing shelf life.</p>
           </div>
-          <div class="work-note">
+        </div>
+        <p class="dilemma-foot reveal"><strong>A positive result?</strong> <b>Both, plus a shutdown.</b> Root-cause investigation and clean confirmation can stop a factory for weeks.</p>
+      </div>
+    </section>
+
+    <!-- TECHNOLOGY -->
+    <section id="technology">
+      <div class="shell">
+        <div class="tech-intro reveal">
+          <div>
+            <p class="kicker">The technology</p>
+            <h2>Lab-grade microbiology, <em>on a cartridge, on site.</em></h2>
+            <p class="lead">Culture plates date from the 1880s. Unburden combines <strong>rapid molecular methods</strong> with <strong>sample-to-answer automation</strong>: a viability step so only live cells count, DNA extraction, then qPCR for a species-specific, CFU-equivalent result.</p>
+          </div>
+          <img src="assets/illustrations/hub-cartridge.webp" width="900" height="1160" loading="lazy" alt="The Unburden instrument: a four-bay hub with a screen showing a passed result, and a cartridge being inserted." />
+        </div>
+        <figure class="figure figure-scroll reveal">
+          <img src="assets/illustrations/technology.webp" width="1800" height="719" loading="lazy" alt="Today: a culture plate that takes days to grow, plus a courier to an external lab. Unburden: viability treatment, DNA extraction and qPCR combined in one cartridge, run on an on-site instrument within the same shift." />
+        </figure>
+
+        <div class="ops reveal">
+          <div class="ops-head">
+            <h3>Designed for line operators, not specialist microbiologists.</h3>
+            <p>Five steps from sample bag to result.</p>
+          </div>
+          <figure class="figure figure-scroll">
+            <img src="assets/illustrations/workflow.webp" width="1756" height="281" loading="lazy" alt="" />
+          </figure>
+          <ol class="ops-steps">
+            <li>Sample in bag</li>
+            <li>Take an aliquot</li>
+            <li>Load the cartridge</li>
+            <li>Insert into instrument</li>
+            <li>Result, same shift</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- VALUE -->
+    <section id="value">
+      <div class="shell">
+        <div class="reveal">
+          <p class="kicker">The value</p>
+          <h2>Your result arrives <em>while the batch is still in your control.</em></h2>
+        </div>
+        <div class="value-grid">
+          <img class="reveal" src="assets/illustrations/value.webp" width="1393" height="774" loading="lazy" alt="A same-shift in-spec result from the production line branches out to suppliers, processing and customers." />
+          <ul class="value-list reveal">
+            <li><span class="eyebrow">Suppliers</span><p>Rank farms and flocks by count, week by week.</p></li>
+            <li><span class="eyebrow">Processing</span><p>See which steps and treatments lower counts, within the shift.</p></li>
+            <li><span class="eyebrow">Customers</span><p>Share results from the day of production, not a week later.</p></li>
+          </ul>
+        </div>
+        <div class="protect reveal">
+          <div>
+            <p class="kicker">Protect the whole batch</p>
+            <h3>Act before it ships.</h3>
+          </div>
+          <div>
+            <h3>Fewer withdrawals and recalls</h3>
+            <p>A positive is caught while the batch is still on site, before it moves downstream.</p>
+          </div>
+          <div>
+            <h3>Redirect, don’t write off</h3>
+            <p>Divert a flagged batch to a safe value stream, such as cooked product, within the same shift. Less food waste, less inventory loss.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROADMAP -->
+    <section class="band" id="roadmap">
+      <div class="shell">
+        <div class="reveal">
+          <p class="kicker">Roadmap</p>
+          <h2>One instrument. <em>A growing menu of cartridges.</em></h2>
+          <p class="lead">New capability arrives as a new cartridge, with no change to the instrument, the training or the reporting.</p>
+        </div>
+        <div class="roadmap reveal">
+          <article class="stage is-first">
+            <span class="stage-tag">First target</span>
+            <h3>Campylobacter</h3>
+            <p>Same-shift counts on poultry samples, benchmarked alongside your existing lab method.</p>
+          </article>
+          <article class="stage">
+            <span class="stage-tag">Next</span>
+            <h3>Salmonella</h3>
+            <p>A second cartridge on the same instrument, to help prevent withdrawals, recalls and food waste.</p>
+          </article>
+          <article class="stage">
+            <span class="stage-tag">Then</span>
+            <h3>Listeria</h3>
+            <p>Environmental and product testing for ready-to-eat lines.</p>
+          </article>
+        </div>
+        <div class="verticals reveal" aria-label="Sectors">
+          <span class="label">Starting in</span>
+          <span class="chip is-on">Poultry</span>
+          <span class="label" style="margin-left:14px">Then</span>
+          <span class="chip">Red meat</span><span class="chip">Dairy</span><span class="chip">Seafood</span><span class="chip">Produce</span><span class="chip">Ready-to-eat</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="shell">
+        <div class="reveal">
+          <p class="kicker">Who we are</p>
+          <h2>Biotechnology, lab automation <em>and the factory floor.</em></h2>
+        </div>
+        <!-- When signed: add a "Deploying with" / "Validation partners" row here
+             (e.g. Campden BRI, London Metropolitan University, AimBio Diagnostics). -->
+        <div class="about-grid">
+          <figure class="founder reveal" style="margin:0">
+            <div class="founder-photo"><img src="assets/amedeo.webp" alt="Amedeo Leproni" loading="lazy" /></div>
+            <figcaption>
+              <h3>Amedeo Leproni</h3>
+              <span class="role">Founder &amp; CEO</span>
+              <p>MPhil in Biotechnology, University of Cambridge. BEng in Electronic Engineering, UCL. Background in lab automation.</p>
+            </figcaption>
+          </figure>
+          <div class="reveal">
+            <p class="backers-title">Supported by</p>
+            <div class="logo-grid">
+              <div class="logo-cell ef"><img src="assets/ef.png" alt="Entrepreneurs First" loading="lazy" /></div>
+              <div class="logo-cell cam"><img src="assets/cambridge.webp" alt="University of Cambridge" loading="lazy" /></div>
+              <div class="logo-cell"><img src="assets/imperial-small.png" alt="Imperial College London" loading="lazy" /></div>
+              <div class="logo-cell elab"><img src="assets/elab.png" alt="Entrepreneurship Lab, King’s College Cambridge" loading="lazy" /></div>
+            </div>
+          </div>
+          <div class="work-note reveal">
             <h3>Where we work</h3>
-            <p>We develop and prototype as members of <a href="https://www.imperial.ac.uk/white-city-campus/today/campus-buildings-and-spaces/" target="_blank" rel="noreferrer">Imperial College Advanced Hackspace</a> at White City, with access to specialist biochemistry, digital manufacturing and engineering facilities. Our pilots centre on deployment at your facilities, because independent usability in the commercial context is our priority.</p>
+            <p>We develop and prototype at <a href="https://www.imperial.ac.uk/white-city-campus/today/campus-buildings-and-spaces/" target="_blank" rel="noreferrer">Imperial College Advanced Hackspace</a> in White City, with access to specialist biochemistry, digital manufacturing and engineering facilities. Pilots run at customer facilities, because what matters is that the system works in your plant, run by your team.</p>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="shell faq-wrap">
+        <div class="reveal">
+          <p class="kicker">FAQ</p>
+          <h2>Questions before <em>a pilot.</em></h2>
+        </div>
+        <div class="faq-list reveal">
+          <details><summary>What does Unburden measure?</summary><p>Species-specific, CFU-equivalent counts of live target bacteria. A viability step excludes dead cells, so the result reflects organisms relevant to production decisions. Our first target is <em>Campylobacter</em> in poultry.</p></details>
+          <details><summary>How is this different from rapid tests already on the market?</summary><p>Today you can usually pick two of rapid, accurate and on site. Certified rapid methods are accurate but run in third-party labs after shipping. Swabs on the line are quick but say nothing about viability, species or count. In-house labs are accurate but need capital equipment and skilled staff. Unburden is designed to be all three.</p></details>
+          <details><summary>Who operates the system?</summary><p>QC line operators. The workflow is sample bag, aliquot, cartridge, instrument, result, with no specialist molecular microbiology skills required.</p></details>
+          <details><summary>How is the method validated?</summary><p>Each pilot runs alongside the facility’s existing testing method, so you can compare performance and usability directly in your own commercial context.</p></details>
+          <details><summary>What does a pilot involve?</summary><p>Set-up and calibration on your site, followed by a period of normal use by your team and a final report on results and commercial value across suppliers, processing and customers.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="contact">
+      <div class="shell">
+        <div class="contact-top">
+          <div class="contact-copy reveal">
+            <p class="kicker">Get in touch</p>
+            <h2>Request a <em>discovery call.</em></h2>
+            <p class="lead">Tell us about your microbiology workflow. We’ll explore whether Unburden is a fit for your facility and current testing method.</p>
+            <p class="contact-meta">Prefer email? <a href="mailto:amedeo@unburden.bio">amedeo@unburden.bio</a></p>
           </div>
+          <form class="discovery-form reveal" id="discovery-form" action="https://api.web3forms.com/submit" method="POST">
+            <input type="hidden" name="access_key" value="4a2508c2-8c29-484d-9967-95c896694536" />
+            <input type="hidden" name="subject" value="New Unburden discovery call request" />
+            <input type="hidden" name="from_name" value="Unburden website" />
+            <input type="hidden" name="redirect" value="https://www.unburden.bio/?submitted=true#contact" />
+            <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none" />
+            <div class="form-success" id="form-success" role="status">Thank you. Your request has been sent, and we’ll be in touch.</div>
+            <div class="field"><label for="first-name">First name</label><input id="first-name" name="First name" autocomplete="given-name" required /></div>
+            <div class="field"><label for="last-name">Last name</label><input id="last-name" name="Last name" autocomplete="family-name" required /></div>
+            <div class="field field-wide"><label for="company">Company</label><input id="company" name="Company" autocomplete="organization" required /></div>
+            <div class="field field-wide"><label for="email">Work email</label><input id="email" name="email" type="email" autocomplete="email" required /></div>
+            <div class="field field-wide"><label for="message">What would you like to discuss?</label><textarea id="message" name="Message" placeholder="Tell us about your current testing workflow or application."></textarea></div>
+            <label class="consent"><input type="checkbox" name="Contact consent" value="Agreed" required /><span>I agree that Unburden may use these details to contact me about this enquiry.</span></label>
+            <button class="form-submit" type="submit">Request a discovery call →</button>
+          </form>
         </div>
+        <footer>
+          <a class="brand" href="#top" aria-label="Back to top"><img src="logo-mark.png" alt="" /><span class="brand-name">Unburden Labs</span></a>
+          <span>Same-shift microbiology · London, UK · © <span id="year"></span></span>
+        </footer>
       </div>
-    </div>
-  </section>
-
-  <section id="faq">
-    <div class="shell section-grid">
-      <p class="section-label">FAQ</p>
-      <div>
-        <h2>Questions before deployment.</h2>
-        <div class="faq-list">
-          <details><summary>What does Unburden measure?</summary><p>Unburden is designed to produce species-specific, CFU-equivalent measurements that reflect viable organisms relevant to production decisions.</p></details>
-          <details><summary>Who operates the system?</summary><p>The workflow is being designed for easy use by QC line operators, without requiring specialist molecular microbiology skills.</p></details>
-          <details><summary>How is the method validated?</summary><p>Each pilot runs alongside the facility’s existing testing method so performance and usability can be evaluated in the relevant commercial context.</p></details>
-          <details><summary>Where do pilots run?</summary><p>At customer facilities. Independent operation in the environment where the system will be used is central to the pilot.</p></details>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="contact">
-    <div class="shell contact">
-      <div class="contact-top">
-        <div class="contact-copy">
-          <h2>Request a discovery call.</h2>
-          <p>Tell us about your microbiology workflow. We’ll explore whether Unburden is a fit for your facility and current testing method.</p>
-        </div>
-        <form class="discovery-form" id="discovery-form" action="https://api.web3forms.com/submit" method="POST">
-          <input type="hidden" name="access_key" value="4a2508c2-8c29-484d-9967-95c896694536" />
-          <input type="hidden" name="subject" value="New Unburden discovery call request" />
-          <input type="hidden" name="from_name" value="Unburden website" />
-          <input type="hidden" name="redirect" value="https://www.unburden.bio/?submitted=true#contact" />
-          <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none" />
-          <div class="form-success" id="form-success" role="status">Thank you. Your request has been sent, and we’ll be in touch.</div>
-          <div class="field"><label for="first-name">First name</label><input id="first-name" name="First name" autocomplete="given-name" required /></div>
-          <div class="field"><label for="last-name">Last name</label><input id="last-name" name="Last name" autocomplete="family-name" required /></div>
-          <div class="field field-wide"><label for="company">Company</label><input id="company" name="Company" autocomplete="organization" required /></div>
-          <div class="field field-wide"><label for="email">Work email</label><input id="email" name="email" type="email" autocomplete="email" required /></div>
-          <div class="field field-wide"><label for="message">What would you like to discuss?</label><textarea id="message" name="Message" placeholder="Tell us about your current testing workflow or application."></textarea></div>
-          <label class="consent"><input type="checkbox" name="Contact consent" value="Agreed" required /><span>I agree that Unburden may use these details to contact me about this enquiry.</span></label>
-          <button class="form-submit" type="submit">Request a discovery call →</button>
-        </form>
-      </div>
-      <footer>
-        <span>Unburden · London, UK</span>
-        <span>© <span id="year"></span> Unburden</span>
-      </footer>
-    </div>
-  </section>
+    </section>
+  </main>
 
   <script>
+    document.documentElement.classList.add("js");
     document.getElementById("year").textContent = new Date().getFullYear();
     if (new URLSearchParams(window.location.search).get("submitted") === "true") {
       document.getElementById("form-success").classList.add("is-visible");
+    }
+    var header = document.getElementById("site-header");
+    var onScroll = function () { header.classList.toggle("is-scrolled", window.scrollY > 8); };
+    window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } });
+      }, { rootMargin: "0px 0px -8% 0px" });
+      document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
+    } else {
+      document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("is-in"); });
     }
   </script>
 </body>
